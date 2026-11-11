@@ -398,3 +398,12 @@ The user approved merging development and publishing the GitHub Pages site. This
 The generated search index initially failed freshness due to the wardrobe file's line-ending-dependent hash. The existing derived builder refreshed its provenance; all 37,541 search rows were asserted byte-equivalent after JSON serialization, and data:check:derived subsequently passed. Main's prior independent commits remain in merge history. Beyond the merged development changes, the release refreshes cn-search/data/cn_search_index.json metadata and appends this history record.
 
 Pre-push validation: npm run check PASS (355/355 Node tests, ESLint, zero TypeScript diagnostics, wardrobe/level validators), BigUse performance Playwright PASS (1/1), data:check:derived PASS, and CRLF-aware git diff --cached --check PASS. Publication uses the existing main-push workflow, Deploy static site to Pages, which runs the complete quality gate and browser suite before the Pages deploy job. GitHub Actions and github-pages deployment records are the authoritative persisted release outcome; verify their run head matches this merge commit before reporting deployment success. Actual game skill timing/opponent interference remains outside verification.
+
+
+### 2026-11-12 Restore Pages deployment for the November data update
+
+The November 11 canonical wardrobe and level uploads (`d924efa`) passed the quality gate. Run #77 stopped in the browser dependency installation, and the first attempt logged DNS failures for Ubuntu package mirrors. The follow-up upload (`a96012c`) put the same wardrobe blob in the root legacy snapshot, causing the snapshot contract test and duplicate baseline validation to fail.
+
+The Pages check job now uses the official Playwright `v1.63.0-noble` image matching the lockfile, replacing the runtime Chromium dependency installation. The root `wardrobe.js` was restored to the snapshot in `d924efa`. The canonical `data/wardrobe.js` and `data/levels.js` match the uploaded blobs. The generated CN search index was rebuilt with 37,860 rows from the October 31 CN and November 11 TW inputs.
+
+Local validation passed: `npm run check` (355/355 tests, zero TypeScript diagnostics, wardrobe and level validation), `npm run data:check:derived`, and `git diff --check`. The image manifest and application of the workflow patch were verified. The release outcome is recorded in the `main` push's GitHub Actions run. After its `check` and `deploy` jobs succeed, compare the public wardrobe and levels assets with this commit.

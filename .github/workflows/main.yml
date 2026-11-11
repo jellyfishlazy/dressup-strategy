@@ -19,6 +19,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --user 1001
     permissions:
       contents: read
     steps:
@@ -33,8 +36,6 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Quality gate
         run: npm run check
-      - name: Install Chromium for browser smoke tests
-        run: npx playwright install --with-deps chromium
       - name: Browser smoke tests
         run: npm run test:browser
 
